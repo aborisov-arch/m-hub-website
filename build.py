@@ -38,7 +38,10 @@ ASSET_V = "3"  # bump when style.css / selector.js change (cache busting)
 
 ADDRESS_BG = "бул. „Ботевградско шосе“ 348, София"
 ADDRESS_EN = "348 Botevgradsko Shose Blvd, Sofia, Bulgaria"
-MAP_Q = "Botevgradsko%20shose%20348%2C%20Sofia%2C%20Bulgaria"
+# Exact plot location (south side of Botevgradsko Shose at the Ring Road
+# junction, west of the Diana tyre centre at No 350) — not the Google
+# geocode of "No 348", which lands NE across the boulevard.
+MAP_Q = "42.70600%2C23.45240"
 
 
 def num(v, lang, dec=2):
@@ -757,6 +760,7 @@ def location(lang):
             ("📍", "<b>Адрес:</b> бул. „Ботевградско шосе“ 348, София"),
             ("🛣️", "<b>Околовръстен път</b> — скорошна директна връзка към Софийския околовръстен път"),
             ("✈️", "<b>Летище София</b> — в непосредствена близост"),
+            ("🛒", "<b>Търговска зона XOPark</b> (Lidl, Praktis, McDonald's) — непосредствено до парка"),
             ("🚛", "<b>Логистична среда</b> — установена индустриална и логистична зона с отличен достъп за тежкотоварен транспорт"),
         ]
         map_h = "Вижте ни на картата"
@@ -770,6 +774,7 @@ def location(lang):
             ("📍", "<b>Address:</b> 348 Botevgradsko Shose Blvd, Sofia, Bulgaria"),
             ("🛣️", "<b>Ring Road</b> — upcoming direct connection to the Sofia Ring Road"),
             ("✈️", "<b>Sofia Airport</b> — in close proximity"),
+            ("🛒", "<b>XOPark retail zone</b> (Lidl, Praktis, McDonald's) — right next to the park"),
             ("🚛", "<b>Logistics environment</b> — an established industrial and logistics zone with excellent heavy-vehicle access"),
         ]
         map_h = "Find us on the map"
