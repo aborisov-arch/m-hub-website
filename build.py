@@ -34,7 +34,7 @@ STATUS = {n: "available" for n in range(1, 9)}
 SEL_X = [128, 536, 726, 917, 1206, 1496, 1686, 1877, 2319]
 SEL_Y = (465, 1180)
 
-ASSET_V = "2"  # bump when style.css / selector.js change (cache busting)
+ASSET_V = "3"  # bump when style.css / selector.js change (cache busting)
 
 ADDRESS_BG = "бул. „Ботевградско шосе“ 348, София"
 ADDRESS_EN = "348 Botevgradsko Shose Blvd, Sofia, Bulgaria"
@@ -437,6 +437,7 @@ def units_page(lang):
         b1_cnt, b1_cl = "0", "Няма свободни складове"
         b2_cnt, b2_cl = str(avail), "свободни склада"
         hint = "Кликнете върху склад от плана — потъмнените складове са заети."
+        swipe_hint = "Плъзнете плана настрани, за да видите всички складове."
         cta_lbl = "Запитване за {n}"
         tip_mezz = "мецанин"
         sp = dict(wh="Склад", mezz="Мецанин", yard="Двор", ideal="Идеални части",
@@ -452,6 +453,7 @@ def units_page(lang):
         b1_cnt, b1_cl = "0", "No units available"
         b2_cnt, b2_cl = str(avail), "units available"
         hint = "Click a unit on the plan — darkened units are taken."
+        swipe_hint = "Swipe the plan sideways to see all units."
         cta_lbl = "Enquire about {n}"
         tip_mezz = "mezzanine"
         sp = dict(wh="Warehouse", mezz="Mezzanine", yard="Yard", ideal="Ideal parts",
@@ -496,14 +498,16 @@ def units_page(lang):
         </div>
       </div>
 
-      <div class="sel-stage" id="sel-stage">
-        <img src="/assets/plan-sgrada2-et1.png" alt="{plan_cap}">
-        <svg id="sel-svg" viewBox="0 0 2400 1766" preserveAspectRatio="none" aria-label="{sel_h}">
-          {sel_rects}
-        </svg>
-        <div class="sel-tip" id="sel-tip"></div>
+      <div class="sel-scroll">
+        <div class="sel-stage" id="sel-stage">
+          <img src="/assets/plan-sgrada2-et1.png" alt="{plan_cap}">
+          <svg id="sel-svg" viewBox="0 0 2400 1766" preserveAspectRatio="none" aria-label="{sel_h}">
+            {sel_rects}
+          </svg>
+          <div class="sel-tip" id="sel-tip"></div>
+        </div>
       </div>
-      <p class="sel-hint">{hint}</p>
+      <p class="sel-hint">{hint}<span class="m-only"> {swipe_hint}</span></p>
 
       <div class="sel-panel" id="sel-panel">
         <div>
@@ -817,6 +821,9 @@ def contact(lang):
         hero_p = ("Изпратете запитване за склад, оглед или търговски условия — ще се свържем с вас "
                   "възможно най-бързо.")
         l_name, l_email, l_phone, l_int, l_msg = "Име и фамилия", "Имейл", "Телефон", "Интерес към", "Съобщение"
+        l_company, l_area = "Фирма", "Нужна площ (кв.м)"
+        l_consent = ("Съгласен/на съм предоставените от мен лични данни да бъдат обработвани "
+                     "за целите на запитването.")
         opt_general = "Общо запитване"
         opt_b1 = "Сграда 1 (листа на чакащи)"
         unit_word = "Склад"
@@ -832,6 +839,9 @@ def contact(lang):
         hero_p = ("Send an enquiry about a unit, a viewing or commercial terms — we will get back "
                   "to you as soon as possible.")
         l_name, l_email, l_phone, l_int, l_msg = "Full name", "Email", "Phone", "Interested in", "Message"
+        l_company, l_area = "Company", "Required area (m²)"
+        l_consent = ("I agree that the personal data I provide will be processed for the "
+                     "purpose of this enquiry.")
         opt_general = "General enquiry"
         opt_b1 = "Building 1 (waiting list)"
         unit_word = "Unit"
@@ -875,14 +885,26 @@ def contact(lang):
             <input id="f-phone" name="phone" type="tel" autocomplete="tel">
           </div>
           <div class="field">
+            <label for="f-company">{l_company}</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
             <label for="f-interest">{l_int}</label>
             <select id="f-interest" name="interest">
                 {opts_html}
             </select>
           </div>
+          <div class="field">
+            <label for="f-area">{l_area}</label>
+            <input id="f-area" name="area" type="number" min="1" step="1" inputmode="numeric">
+          </div>
           <div class="field full">
             <label for="f-msg">{l_msg} *</label>
             <textarea id="f-msg" name="message" rows="6" required></textarea>
+          </div>
+          <div class="field full check-row">
+            <input id="f-consent" name="consent" type="checkbox" value="yes" required>
+            <label for="f-consent">{l_consent} *</label>
           </div>
         </div>
         <div class="form-foot">

@@ -238,6 +238,9 @@ table.price tfoot td{background:linear-gradient(135deg,rgba(178,138,51,.14),rgba
   font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);width:100%;
 }
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(178,138,51,.15)}
+.check-row{flex-direction:row;align-items:flex-start;gap:12px}
+.check-row input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--gold-deep);flex:none}
+.check-row label{font-weight:400;font-size:.85rem;color:var(--ink-soft);line-height:1.5}
 .form-foot{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .form-foot .hint{font-size:.82rem;color:var(--ink-soft)}
 
@@ -285,7 +288,8 @@ table.price tfoot td{background:linear-gradient(135deg,rgba(178,138,51,.14),rgba
 .bsel-card.on{border-color:rgba(178,138,51,.55);box-shadow:0 10px 30px rgba(150,115,31,.18)}
 .bsel-card.on .cnt{color:var(--gold-deep)}
 
-.sel-stage{position:relative;margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.sel-scroll{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sel-stage{position:relative;overflow:hidden;background:#fff}
 .sel-stage>img{width:100%;display:block}
 .sel-stage svg{position:absolute;inset:0;width:100%;height:100%}
 .sel-stage rect.u{fill:rgba(178,138,51,.001);stroke:transparent;stroke-width:4;cursor:pointer;transition:fill .15s ease}
@@ -340,10 +344,38 @@ table.price tfoot td{background:linear-gradient(135deg,rgba(178,138,51,.14),rgba
   display:flex;align-items:center;justify-content:center;font-size:1.7rem;
 }
 
+.m-only{display:none}
+
 @media(max-width:700px){
-  .hero{padding:70px 0 60px}
-  section.block{padding:54px 0}
-  .header-in{gap:12px}
-  .brand img{height:40px}
-  .main-nav{margin-left:0}
+  .hero{padding:64px 0 56px}
+  .hero p.lead{font-size:1rem}
+  .hero-cta .btn{flex:1;justify-content:center;min-width:140px}
+  section.block{padding:50px 0}
+  .container{padding:0 16px}
+  .header-in{gap:8px;min-height:64px;padding:8px 0}
+  .brand img{height:36px}
+  .main-nav{margin-left:0;gap:0}
+  .main-nav a{padding:6px 8px;font-size:.84rem}
+  .lang-switch{padding:5px 11px;margin-left:2px}
+  .m-only{display:inline}
+  .sel-stage{min-width:760px}
+  .sel-panel{padding:22px;gap:20px}
+  .sp-buy .p{font-size:1.7rem}
+  .bsel-card{padding:18px 20px}
+  .bsel-card .bn{font-size:1.9rem}
+  .tiles{gap:12px}
+  .tile{padding:20px}
+  .tile .v{font-size:1.4rem}
+  .map-frame iframe{height:320px}
+  .form-card{padding:22px}
+  .offer-note{padding:20px}
+  .reserved-strip{padding:24px}
+  .card{padding:24px}
+  .plan-fig figcaption{padding:12px 16px}
+  table.price{font-size:.85rem}
+}
+
+/* touch devices: no hover tooltip — the detail panel shows the info */
+@media(hover:none){
+  .sel-tip{display:none !important}
 }
