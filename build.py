@@ -34,7 +34,42 @@ STATUS = {n: "available" for n in range(1, 9)}
 SEL_X = [128, 536, 726, 917, 1206, 1496, 1686, 1877, 2319]
 SEL_Y = (465, 1180)
 
-ASSET_V = "3"  # bump when style.css / selector.js change (cache busting)
+ASSET_V = "4"  # bump when style.css / selector.js change (cache busting)
+
+
+def gallery_html(lang, tint=True):
+    bg = lang == "bg"
+    if bg:
+        k, h = "Визуализации", "Паркът в изображения"
+        items = [
+            ("render-aerial-1.jpg", "Въздушен изглед — търговска сграда и складове"),
+            ("render-aerial-2.jpg", "Общ изглед на парка и логистичната зона"),
+            ("masterplan.jpg", "Ситуационен план на парка"),
+        ]
+        note = "Визуализациите са с илюстративен характер."
+    else:
+        k, h = "Visualisations", "The park in pictures"
+        items = [
+            ("render-aerial-1.jpg", "Aerial view — showroom building and warehouses"),
+            ("render-aerial-2.jpg", "Overview of the park and the logistics zone"),
+            ("masterplan.jpg", "Site master plan"),
+        ]
+        note = "Visualisations are for illustration purposes."
+    cells = "\n        ".join(
+        f'<a class="g-item" href="/assets/img/{f}" target="_blank" rel="noopener">'
+        f'<img src="/assets/img/{f}" alt="{cap}" loading="lazy"><span class="cap">{cap}</span></a>'
+        for f, cap in items)
+    return f"""  <section class="block{' tint' if tint else ''}">
+    <div class="container">
+      <span class="kicker">{k}</span>
+      <h2>{h}</h2>
+      <div class="gallery">
+        {cells}
+      </div>
+      <p class="g-note">{note}</p>
+    </div>
+  </section>
+"""
 
 ADDRESS_BG = "бул. „Ботевградско шосе“ 348, София"
 ADDRESS_EN = "348 Botevgradsko Shose Blvd, Sofia, Bulgaria"
@@ -320,6 +355,7 @@ def home(lang):
     </div>
   </section>
 
+{gallery_html(lang)}
   <section class="cta-band">
     <div class="container">
       <h2>{cta_h2}</h2>
@@ -734,6 +770,7 @@ def park(lang):
     </div>
   </section>
 
+{gallery_html(lang, tint=False)}
   <section class="cta-band">
     <div class="container">
       <h2>{cta_h}</h2>
