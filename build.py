@@ -34,7 +34,7 @@ STATUS = {n: "available" for n in range(1, 9)}
 SEL_X = [128, 536, 726, 917, 1206, 1496, 1686, 1877, 2319]
 SEL_Y = (465, 1180)
 
-ASSET_V = "4"  # bump when style.css / selector.js change (cache busting)
+ASSET_V = "5"  # bump when style.css / selector.js change (cache busting)
 
 
 def gallery_html(lang, tint=True):
@@ -374,24 +374,30 @@ def units_page(lang):
     path = "/bg/ploshti/" if bg else "/en/units/"
 
     head = {
-        True: ("Склад", "€/м²", "Мецанин", "€/м²", "Двор", "€/м²", "Идеални части", "Обща цена", "Средна €/м²"),
-        False: ("Warehouse", "€/m²", "Mezzanine", "€/m²", "Yard", "€/m²", "Ideal parts", "Total price", "Avg €/m²"),
+        True: ("Склад (м²)", "€/м²", "Стойност (€)", "Мецанин (м²)", "€/м²", "Стойност (€)",
+               "Двор (м²)", "€/м²", "Стойност (€)", "Идеални части (м²)", "Обща цена (€)", "Средна €/м²"),
+        False: ("Warehouse (m²)", "€/m²", "Value (€)", "Mezzanine (m²)", "€/m²", "Value (€)",
+                "Yard (m²)", "€/m²", "Value (€)", "Ideal parts (m²)", "Total price (€)", "Avg €/m²"),
     }[bg]
     unit_word = "Склад" if bg else "Unit"
     rows = []
     for (n, wh, whp, mz, mzp, yd, ydp, idp, total, avg) in UNITS:
+        whv, mzv, ydv = round(wh * whp, 2), round(mz * mzp, 2), round(yd * ydp, 2)
         rows.append(
             f"<tr><td>{unit_word} {n}</td>"
-            f"<td>{num(wh, lang)}</td><td>{num(whp, lang, 0)}</td>"
-            f"<td>{num(mz, lang)}</td><td>{num(mzp, lang, 0)}</td>"
-            f"<td>{num(yd, lang)}</td><td>{num(ydp, lang, 0)}</td>"
+            f"<td>{num(wh, lang)}</td><td>{num(whp, lang, 0)}</td><td>{num(whv, lang)}</td>"
+            f"<td>{num(mz, lang)}</td><td>{num(mzp, lang, 0)}</td><td>{num(mzv, lang)}</td>"
+            f"<td>{num(yd, lang)}</td><td>{num(ydp, lang, 0)}</td><td>{num(ydv, lang)}</td>"
             f"<td>{num(idp, lang)}</td>"
             f"<td class=\"total\">{num(total, lang)}</td><td>{num(avg, lang)}</td></tr>")
     rows_html = "\n            ".join(rows)
+    whv_t = round(sum(u[1] * u[2] for u in UNITS), 2)
+    mzv_t = round(sum(u[3] * u[4] for u in UNITS), 2)
+    ydv_t = round(sum(u[5] * u[6] for u in UNITS), 2)
     foot = (f"<tr><td>{'ОБЩО' if bg else 'TOTAL'}</td>"
-            f"<td>{num(TOT['wh'], lang)}</td><td></td>"
-            f"<td>{num(TOT['mezz'], lang)}</td><td></td>"
-            f"<td>{num(TOT['yard'], lang)}</td><td></td>"
+            f"<td>{num(TOT['wh'], lang)}</td><td></td><td>{num(whv_t, lang)}</td>"
+            f"<td>{num(TOT['mezz'], lang)}</td><td></td><td>{num(mzv_t, lang)}</td>"
+            f"<td>{num(TOT['yard'], lang)}</td><td></td><td>{num(ydv_t, lang)}</td>"
             f"<td>{num(TOT['ideal'], lang)}</td>"
             f"<td>{num(TOT['price'], lang)}</td><td>{num(TOT['avg'], lang)}</td></tr>")
 
@@ -482,6 +488,7 @@ def units_page(lang):
         sp = dict(wh="Склад", mezz="Мецанин", yard="Двор", ideal="Идеални части",
                   avg="Средна цена", total="Обща цена")
         unit_name = "Склад"
+        free_note = "безплатно прехвърляне"
         vat_note = "Цената е без ДДС · Идеалните части се прехвърлят безплатно"
     else:
         st_label = {"available": "Available", "reserved": "Reserved", "sold": "Sold"}
@@ -498,6 +505,7 @@ def units_page(lang):
         sp = dict(wh="Warehouse", mezz="Mezzanine", yard="Yard", ideal="Ideal parts",
                   avg="Average price", total="Total price")
         unit_name = "Unit"
+        free_note = "transferred free of charge"
         vat_note = "Price excludes VAT · Ideal parts are transferred free of charge"
 
     units_json = dict(
@@ -505,7 +513,16 @@ def units_page(lang):
         contactUrl=NAV[lang][4][0], ctaLabel=cta_lbl, tipMezz=tip_mezz,
         units=[dict(
             n=n, name=f"{unit_name} {n}", status=STATUS[n], statusLabel=st_label[STATUS[n]],
-            wh=sqm(wh, lang), mezz=sqm(mz, lang), yard=sqm(yd, lang), ideal=sqm(idp, lang),
+            wh=f"{sqm(wh, lang)} × {num(whp, lang, 0)} €/м² = {eur(round(wh * whp, 2), lang)}"
+               if bg else
+               f"{sqm(wh, lang)} × €{num(whp, lang, 0)}/m² = {eur(round(wh * whp, 2), lang)}",
+            mezz=f"{sqm(mz, lang)} × {num(mzp, lang, 0)} €/м² = {eur(round(mz * mzp, 2), lang)}"
+                 if bg else
+                 f"{sqm(mz, lang)} × €{num(mzp, lang, 0)}/m² = {eur(round(mz * mzp, 2), lang)}",
+            yard=f"{sqm(yd, lang)} × {num(ydp, lang, 0)} €/м² = {eur(round(yd * ydp, 2), lang)}"
+                 if bg else
+                 f"{sqm(yd, lang)} × €{num(ydp, lang, 0)}/m² = {eur(round(yd * ydp, 2), lang)}",
+            ideal=f"{sqm(idp, lang)} — {free_note}",
             avg=(num(avg, lang) + " €/м²") if bg else ("€" + num(avg, lang) + "/m²"),
             total=eur(total, lang),
         ) for (n, wh, whp, mz, mzp, yd, ydp, idp, total, avg) in UNITS],
