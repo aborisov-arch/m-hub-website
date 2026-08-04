@@ -343,7 +343,8 @@ table.price tfoot td{background:linear-gradient(135deg,rgba(178,138,51,.14),rgba
 .sp-buy{text-align:center;border-left:1px dashed var(--line);padding-left:28px}
 @media(max-width:820px){.sp-buy{border-left:0;padding-left:0;border-top:1px dashed var(--line);padding-top:22px}}
 .sp-buy .t{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
-.sp-buy .p{font-family:'Inter',sans-serif;font-size:1.85rem;font-weight:700;color:var(--ink);margin:6px 0 16px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sp-buy .p{font-family:'Inter',sans-serif;font-size:1.85rem;font-weight:700;color:var(--ink);margin:6px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sp-buy .vat-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:14px}
 .sp-buy .vat{display:block;font-size:.75rem;color:var(--ink-soft);margin-top:10px}
 
 /* reserved strip on units page */

@@ -34,7 +34,7 @@ STATUS = {n: "available" for n in range(1, 9)}
 SEL_X = [128, 536, 726, 917, 1206, 1496, 1686, 1877, 2319]
 SEL_Y = (465, 1180)
 
-ASSET_V = "6"  # bump when style.css / selector.js change (cache busting)
+ASSET_V = "7"  # bump when style.css / selector.js change (cache busting)
 
 
 def gallery_html(lang, tint=True):
@@ -247,8 +247,8 @@ def home(lang):
                   text="8 функционални склада с мецанин и прилежащ двор. Разсрочено плащане "
                        "по етапи и преференциални условия при покупка на повече от един склад.",
                   rows=[("Складове", "8 бр. · 236–524 м²"),
-                        ("Обща стойност", eur(TOT["price"], lang)),
-                        ("Средна цена", num(TOT["avg"], lang) + " €/м²"),
+                        ("Обща стойност (без ДДС)", eur(TOT["price"], lang)),
+                        ("Средна цена (без ДДС)", num(TOT["avg"], lang) + " €/м²"),
                         ("Завършване", "февруари 2027 г.")],
                   cta='<a class="btn btn-gold" href="/bg/ploshti/">Виж площи и цени</a>')
         why_kicker, why_h2 = "Защо M-HUB", "Инвестиция в бъдещето"
@@ -277,8 +277,8 @@ def home(lang):
                   text="8 functional warehouse units with mezzanine and private yard. Staged "
                        "payment plan and preferential terms when buying more than one unit.",
                   rows=[("Units", "8 · 236–524 m²"),
-                        ("Total value", eur(TOT["price"], lang)),
-                        ("Average price", "€" + num(TOT["avg"], lang) + "/m²"),
+                        ("Total value (excl. VAT)", eur(TOT["price"], lang)),
+                        ("Average price (excl. VAT)", "€" + num(TOT["avg"], lang) + "/m²"),
                         ("Completion", "February 2027")],
                   cta='<a class="btn btn-gold" href="/en/units/">See units &amp; prices</a>')
         why_kicker, why_h2 = "Why M-HUB", "An investment in the future"
@@ -375,9 +375,9 @@ def units_page(lang):
 
     head = {
         True: ("Склад (м²)", "€/м²", "Стойност (€)", "Мецанин (м²)", "€/м²", "Стойност (€)",
-               "Двор (м²)", "€/м²", "Стойност (€)", "Идеални части (м²)", "Обща цена (€)", "Средна €/м²"),
+               "Двор (м²)", "€/м²", "Стойност (€)", "Идеални части (м²)", "Обща цена (€, без ДДС)", "Средна €/м²"),
         False: ("Warehouse (m²)", "€/m²", "Value (€)", "Mezzanine (m²)", "€/m²", "Value (€)",
-                "Yard (m²)", "€/m²", "Value (€)", "Ideal parts (m²)", "Total price (€)", "Avg €/m²"),
+                "Yard (m²)", "€/m²", "Value (€)", "Ideal parts (m²)", "Total price (€, excl. VAT)", "Avg €/m²"),
     }[bg]
     unit_word = "Склад" if bg else "Unit"
     rows = []
@@ -414,9 +414,9 @@ def units_page(lang):
         res_cta = '<a class="btn btn-dark" href="/bg/kontakti/">Оставете запитване</a>'
         chips = [("Завършване", "февруари 2027 г."), ("Цени", "без ДДС"),
                  ("Идеални части", "безплатно прехвърляне")]
-        tiles = [("Обща стойност", eur(TOT["price"], lang)),
+        tiles = [("Обща стойност · без ДДС", eur(TOT["price"], lang)),
                  ("Площ склад + мецанин", sqm(AREA_WH_MEZZ, lang)),
-                 ("Средна цена", num(TOT["avg"], lang) + " €/м²")]
+                 ("Средна цена · без ДДС", num(TOT["avg"], lang) + " €/м²")]
         plan_k, plan_h = "Архитектура", "Разпределение — етаж 1"
         plan_sub = ("Застроена площ 2 688,16 м² — осем склада с мецанин, самостоятелни входове "
                     "и прилежащи дворове.")
@@ -448,9 +448,9 @@ def units_page(lang):
         res_cta = '<a class="btn btn-dark" href="/en/contact/">Leave an enquiry</a>'
         chips = [("Completion", "February 2027"), ("Prices", "excl. VAT"),
                  ("Ideal parts", "transferred free of charge")]
-        tiles = [("Total value", eur(TOT["price"], lang)),
+        tiles = [("Total value · excl. VAT", eur(TOT["price"], lang)),
                  ("Warehouse + mezzanine area", sqm(AREA_WH_MEZZ, lang)),
-                 ("Average price", "€" + num(TOT["avg"], lang) + "/m²")]
+                 ("Average price · excl. VAT", "€" + num(TOT["avg"], lang) + "/m²")]
         plan_k, plan_h = "Architecture", "Floor plan — level 1"
         plan_sub = ("Built-up area of 2,688.16 m² — eight units with mezzanine, individual "
                     "entrances and private yards.")
@@ -511,6 +511,7 @@ def units_page(lang):
     units_json = dict(
         initial=next((n for n in range(1, 9) if STATUS[n] == "available"), 1),
         contactUrl=NAV[lang][4][0], ctaLabel=cta_lbl, tipMezz=tip_mezz,
+        vatShort=("без ДДС" if bg else "excl. VAT"),
         units=[dict(
             n=n, name=f"{unit_name} {n}", status=STATUS[n], statusLabel=st_label[STATUS[n]],
             wh=f"{sqm(wh, lang)} × {num(whp, lang, 0)} €/м² = {eur(round(wh * whp, 2), lang)}"
@@ -578,6 +579,7 @@ def units_page(lang):
         <div class="sp-buy">
           <div class="t">{sp['total']}</div>
           <div class="p" id="sp-total">—</div>
+          <div class="vat-tag">{"без ДДС" if bg else "excl. VAT"}</div>
           <a class="btn btn-gold" id="sp-cta" href="{NAV[lang][4][0]}">…</a>
           <span class="vat">{vat_note}</span>
         </div>

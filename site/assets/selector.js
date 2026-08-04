@@ -48,8 +48,8 @@
   function showTip(u, evt) {
     tip.innerHTML =
       '<div class="tt-name">' + u.name + '</div>' +
-      '<div class="tt-row">' + u.wh + ' · ' + cfg.tipMezz + ' ' + u.mezz + '</div>' +
-      '<div class="tt-row tt-price">' + u.total + '</div>' +
+      '<div class="tt-row">' + u.wh.split(' × ')[0] + ' · ' + cfg.tipMezz + ' ' + u.mezz.split(' × ')[0] + '</div>' +
+      '<div class="tt-row tt-price">' + u.total + (cfg.vatShort ? ' · ' + cfg.vatShort : '') + '</div>' +
       '<div class="tt-status' + (u.status === 'available' ? '' : ' tt-res') + '">' + u.statusLabel + '</div>';
     tip.style.display = 'block';
     moveTip(evt);
