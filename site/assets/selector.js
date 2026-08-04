@@ -15,7 +15,6 @@
     mezz: document.getElementById('sp-mezz'),
     yard: document.getElementById('sp-yard'),
     ideal: document.getElementById('sp-ideal'),
-    avg: document.getElementById('sp-avg'),
     total: document.getElementById('sp-total'),
     cta: document.getElementById('sp-cta')
   };
@@ -39,7 +38,6 @@
     els.mezz.textContent = u.mezz;
     els.yard.textContent = u.yard;
     els.ideal.textContent = u.ideal;
-    els.avg.textContent = u.avg;
     els.total.textContent = u.total;
     els.cta.href = cfg.contactUrl + '?unit=' + n;
     els.cta.textContent = cfg.ctaLabel.replace('{n}', u.name);
