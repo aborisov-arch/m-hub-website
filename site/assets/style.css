@@ -115,7 +115,7 @@ section.block.tint{background:var(--cream)}
   background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
   padding:26px 24px;box-shadow:var(--shadow);
 }
-.stat .n{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--ink)}
+.stat .n{font-family:'Inter',sans-serif;font-size:1.75rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .stat .n small{font-size:1.05rem;color:var(--gold-deep);font-family:'Inter',sans-serif;font-weight:600}
 .stat .l{font-size:.85rem;color:var(--ink-soft);margin-top:6px;letter-spacing:.02em}
 
@@ -167,7 +167,7 @@ table.price th{
   padding:13px 14px;font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
 }
 table.price th:first-child{text-align:left}
-table.price td{padding:12px 14px;border-top:1px solid var(--line);text-align:right;white-space:nowrap;color:var(--ink-soft)}
+table.price td{padding:12px 14px;border-top:1px solid var(--line);text-align:right;white-space:nowrap;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 table.price td:first-child{text-align:left;font-weight:600;color:var(--ink)}
 table.price td.total{font-weight:700;color:var(--ink)}
 table.price tbody tr:hover{background:var(--cream)}
@@ -181,7 +181,7 @@ table.price tfoot td{background:linear-gradient(135deg,rgba(178,138,51,.14),rgba
   background:linear-gradient(160deg,#1d1910,#16130d);color:#e9e2d2;border:1px solid #2c261a;
 }
 .tile .t{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft)}
-.tile .v{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:#fbf7ee;margin-top:8px}
+.tile .v{font-family:'Inter',sans-serif;font-size:1.6rem;font-weight:700;color:#fbf7ee;margin-top:8px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
 /* payment steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:34px;counter-reset:step}
@@ -189,7 +189,7 @@ table.price tfoot td{background:linear-gradient(135deg,rgba(178,138,51,.14),rgba
   background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;box-shadow:var(--shadow);
 }
 .step .pct{
-  font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold-deep);
+  font-family:'Inter',sans-serif;font-size:1.9rem;font-weight:700;color:var(--gold-deep);font-variant-numeric:tabular-nums;
 }
 .step .when{font-size:.9rem;color:var(--ink-soft);margin-top:6px}
 .step::before{
@@ -292,7 +292,7 @@ table.price tfoot td{background:linear-gradient(135deg,rgba(178,138,51,.14),rgba
   border-radius:var(--radius);padding:24px 28px;display:flex;align-items:center;gap:20px;
   border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);
 }
-.bsel-card .bn{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;line-height:1}
+.bsel-card .bn{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .bsel-card .bl{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .bsel-card .bc{margin-left:auto;text-align:right}
 .bsel-card .cnt{font-weight:700;font-size:1.05rem}
@@ -343,7 +343,7 @@ table.price tfoot td{background:linear-gradient(135deg,rgba(178,138,51,.14),rgba
 .sp-buy{text-align:center;border-left:1px dashed var(--line);padding-left:28px}
 @media(max-width:820px){.sp-buy{border-left:0;padding-left:0;border-top:1px dashed var(--line);padding-top:22px}}
 .sp-buy .t{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
-.sp-buy .p{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--ink);margin:6px 0 16px}
+.sp-buy .p{font-family:'Inter',sans-serif;font-size:1.85rem;font-weight:700;color:var(--ink);margin:6px 0 16px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .sp-buy .vat{display:block;font-size:.75rem;color:var(--ink-soft);margin-top:10px}
 
 /* reserved strip on units page */
