@@ -34,7 +34,7 @@ STATUS = {n: "available" for n in range(1, 9)}
 SEL_X = [128, 536, 726, 917, 1206, 1496, 1686, 1877, 2319]
 SEL_Y = (465, 1180)
 
-ASSET_V = "8"  # bump when style.css / selector.js change (cache busting)
+ASSET_V = "9"  # bump when style.css / selector.js change (cache busting)
 
 
 def gallery_html(lang, tint=True):
